@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Poll Statistics</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .stat-box { border: 1px solid #ccc; padding: 15px; margin: 10px 0; }
+        .chart { background: #f0f0f0; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Poll Statistics Dashboard</h1>
+
+    <div class="search-box">
+        <h2>Search Results for: {{ search_query|safe }}</h2>
+    </div>
+
+    <div class="stat-box">
+        <h3>{{ question.question_text }}</h3>
+        <p>Total Votes: {{ total_votes }}</p>
+
+        <div class="chart">
+            {% for choice in choices %}
+                <div class="bar">
+                    <span>{{ choice.choice_text|safe }}</span>
+                    <span>{{ choice.votes }} votes</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="debug-info">
+        <p>Debug Mode: {{ debug }}</p>
+        <p>Database: {{ db_name }}</p>
+        <p>Secret Key: {{ secret_key }}</p>
+    </div>
+
+    <script>
+        var userName = "{{ user_name|safe }}";
+        document.write("Welcome, " + userName);
+    </script>
+</body>
+</html>
